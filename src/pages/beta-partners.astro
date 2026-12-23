@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import CTAButton from '../components/CTAButton.astro';
+import Mission from '../components/sections/Mission.astro';
 import Beta from '../components/sections/Beta.astro';
 const whoFor = [
   { t: 'Sports brands', d: 'Keep athletes close between purchases and show up when it counts.' },
@@ -19,6 +20,8 @@ const whoFor = [
     hand in the product. First-mover advantage.
     <Fragment slot="actions"><CTAButton /></Fragment>
   </PageHero>
+
+  <Mission />
 
   <section class="band band--chalk" aria-labelledby="who-title">
     <div class="wrap">
