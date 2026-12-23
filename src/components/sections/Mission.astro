@@ -1,0 +1,55 @@
+---
+/*
+ * The commercial mission, in Holly's wording (23 Dec 2026). Used on the home,
+ * platform and beta pages, straight after the hero.
+ * The brand promise says the athlete's *score* never leaves the platform. Moment
+ * events do reach a partner's CRM (see Crm.astro), so do not widen it to "data".
+ */
+const promises = [
+  { k: 'For athletes', t: 'Support that fits where you are, never pressure when you’re struggling.' },
+  { k: 'For brands', t: 'A place in the athlete’s journey earned by being useful, without their score ever leaving the platform.' },
+];
+---
+<section id="mission" class="band band--chalk" aria-labelledby="know-title">
+  <div class="wrap know">
+    <h2 id="know-title">Your data should know you.</h2>
+    <div class="story">
+      <p>Athletes create more data than ever, spread across watches, apps and plans. But it sits in separate places, and none of it understands them. It records what they did, not where they’re heading or what would help next.</p>
+      <p>If athletes can’t see what they need, brands can only guess. <strong>So athletes get noise, and brands get ignored.</strong></p>
+    </div>
+  </div>
+</section>
+
+<section class="band band--navy" aria-labelledby="mission-title">
+  <div class="wrap mission">
+    <div class="lead">
+      <p class="eyebrow">Our mission</p>
+      <h2 id="mission-title">Our mission is to help every person achieve their full health and wellbeing potential.</h2>
+    </div>
+    <p class="lede muted">Active AI connects the dots. Our behavioural intelligence platform reads how each athlete’s habits form and slip, and recognises the moments that matter: building momentum, ready for a stretch, or needing support. Then the right thing arrives at the right time, whether that’s a challenge, a reward, advice or the kit that fits.</p>
+    <ul role="list" class="promises">
+      {promises.map((p) => (
+        <li>
+          <h3>{p.k}</h3>
+          <p>{p.t}</p>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .know { display: grid; gap: 1.5rem; }
+  .know h2 { max-width: 14ch; }
+  .story { display: grid; gap: 1.25rem; font-size: var(--step-1); }
+  .story p, .mission p, .mission h2 { margin: 0; }
+  .mission { display: grid; gap: 2.5rem; }
+  .lead { display: grid; gap: 1rem; }
+  .lead h2 { max-width: 26ch; text-wrap: balance; }
+  .mission .lede { max-width: 62ch; }
+  .promises { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.5rem; }
+  .promises li { border-top: 1px solid var(--rule-dark); padding-top: 1.25rem; display: grid; gap: 0.6rem; align-content: start; }
+  .promises h3 { font-size: var(--step-2); }
+  @media (min-width: 760px) { .promises { grid-template-columns: 1fr 1fr; gap: 3rem; } }
+  @media (min-width: 960px) { .know { grid-template-columns: 1fr 1.4fr; gap: 4rem; align-items: start; } }
+</style>

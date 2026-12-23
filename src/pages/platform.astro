@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
+import Mission from '../components/sections/Mission.astro';
 import Loop from '../components/sections/Loop.astro';
 import Score from '../components/sections/Score.astro';
 import Moments from '../components/sections/Moments.astro';
@@ -19,6 +20,7 @@ import { SCORE } from '../config/site';
     Everything a digital or technical lead needs to judge the fit: how the loop works, what the {SCORE.name} tells you,
     how moments are timed and held back, and the three ways to plug in.
   </PageHero>
+  <Mission />
   <Loop id="loop" />
   <Score />
   <Moments />
