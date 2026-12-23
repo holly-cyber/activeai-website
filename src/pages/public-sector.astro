@@ -22,9 +22,28 @@ import { publicSectorMailto, CONTACT } from '../config/site';
     />
     <div class="wrap inner">
       <p class="eyebrow">Public sector partners</p>
-      <h1 id="page-title">Same engine. Different outcome.</h1>
+      <h1 id="page-title">From first steps to lasting habits.</h1>
     </div>
   </section>
+
+  <section class="band band--chalk" aria-labelledby="mission-title">
+    <div class="wrap mission">
+      <div class="lead">
+        <p class="eyebrow">Mission statement</p>
+        <h2 id="mission-title">Our mission is to help people achieve their full health and wellbeing potential.</h2>
+      </div>
+      <p class="lede muted">Most activity apps count what people did. Active AI reads where they’re heading. Our behavioural intelligence platform sees how each person’s habits form and slip, and prompts the right action at the moment they’re most ready. As an AI-native company, we use frontier AI to build faster and leaner than traditional teams.</p>
+      <div>
+        <p class="aim-label">We aim to:</p>
+        <ul role="list" class="aims">
+          <li>turn first steps into lasting habits for the least active</li>
+          <li>help councils, charities and sport reach people at the right moment</li>
+          <li>prove what works, so investment follows real behaviour change</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
   <PublicSector />
 
   <section class="band band--chalk" aria-labelledby="ps-next-title">
@@ -56,6 +75,19 @@ import { publicSectorMailto, CONTACT } from '../config/site';
         linear-gradient(90deg, rgba(0, 0, 54, 0.55) 0%, rgba(0, 0, 54, 0.25) 35%, rgba(0, 0, 54, 0) 55%);
     }
     .inner { position: relative; z-index: 2; padding-block: 0 clamp(2.5rem, 2rem + 2vw, 4rem); }
+  }
+
+  .mission { display: grid; gap: 2rem; }
+  .mission p, .mission h2 { margin: 0; }
+  .mission .lead { display: grid; gap: 1rem; }
+  .mission h2 { max-width: 24ch; text-wrap: balance; }
+  .mission .aim-label { font-weight: 600; margin-bottom: 1rem; }
+  .aims { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.9rem; }
+  .aims li { padding-left: 1.4rem; position: relative; }
+  .aims li::before { content: ''; position: absolute; left: 0; top: 0.75em; width: 0.6rem; height: 2px; background: var(--gold); }
+  @media (min-width: 960px) {
+    .mission { grid-template-columns: 1.3fr 1fr; gap: 2.5rem 4rem; align-items: start; }
+    .mission .lead { grid-column: 1 / -1; }
   }
 
   .next { display: grid; gap: 1.25rem; justify-items: start; }
