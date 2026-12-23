@@ -1,15 +1,22 @@
 ---
 /*
- * Public sector partners, with WeRoam as the worked example.
+ * Public sector partners, with WeRoam and School Routes as the worked examples.
  * WeRoam results are measured (not modelled) from its April–August 2026
  * evaluation. Holly approved naming Kent County Council and publishing the
  * figures (14 Oct 2026).
+ * School Routes is in development: there are no results, so it shows stages, not
+ * figures. Holly approved naming the Bikeability Trust (23 Dec 2026). Its screens
+ * are design exports with sample content; keep the mascot out of them.
  */
 import Phone from '../Phone.astro';
 import home from '../../assets/screens/weroam/home.png';
 import collection from '../../assets/screens/weroam/collection.png';
 import town from '../../assets/screens/weroam/town.png';
 import nearYou from '../../assets/screens/weroam/near-you.png';
+import srHome from '../../assets/screens/school-routes/home.png';
+import srRoutes from '../../assets/screens/school-routes/routes.png';
+import srTogether from '../../assets/screens/school-routes/together.png';
+import srFamily from '../../assets/screens/school-routes/family.png';
 
 const screens = [
   {
@@ -48,6 +55,39 @@ const uses = [
   'Physical activity for inactive residents, measured against the 150-minute guideline',
   'School travel, place-based challenges and community campaigns',
   'Monthly evaluation and a live view for funders and partners',
+];
+const schoolScreens = [
+  {
+    src: srHome, name: 'Home', k: 'One tap counts the run',
+    t: 'Walked, scooted, cycled or came by car. Every active school run adds a spoke to the family’s wheel, and the family sets its own weekly goal.',
+    alt: 'School Routes home screen: a wheel with 5 of 10 school runs this week, a prompt asking how you got home from school, and three weeks at goal.',
+  },
+  {
+    src: srRoutes, name: 'Routes', k: 'A quieter way to school',
+    t: 'Routes to the school gate, with distance and how much is traffic-free. Local places to find along the way.',
+    alt: 'School Routes routes screen: a sample map of a canal path route to Ashbrook Primary, 2.3 km with 1.6 km traffic-free, and nearby places to find.',
+  },
+  {
+    src: srTogether, name: 'Together', k: 'Safety in numbers',
+    t: 'Join a Bike Bus at the stop that suits you and ride in with other families from school.',
+    alt: 'School Routes Together screen: the Canal path Bike Bus on Tuesdays and Thursdays, and a second Bike Bus with stops to choose from.',
+  },
+  {
+    src: srFamily, name: 'Family', k: 'The whole family plays',
+    t: 'Everyone’s school runs count towards one shared week. The grown-up holds the account, so children never need one.',
+    alt: 'School Routes Family screen: a sample family’s week with 5 of 10 spokes lit, three weeks at goal, ten places found and school runs for each person.',
+  },
+];
+const stages = [
+  { k: 'Shape', t: 'Parents and carers help design the app and the activities around it.' },
+  { k: 'Pilot', t: 'Families at pilot schools use it for the school run, planned for 2027.' },
+  { k: 'Evaluate', t: 'An evaluation shows what changed on the school run, and what kept families going.' },
+];
+const schoolUses = [
+  'Cycling, walking, scooting and wheeling to school, logged in one tap',
+  'Routes, local places and Bike Buses around each school',
+  'Adult accounts only, joined with a school code',
+  'A dashboard for programme partners',
 ];
 ---
 <section id="public-sector" class="band band--navy ps" aria-labelledby="ps-engine-title">
@@ -124,6 +164,57 @@ const uses = [
   </div>
 </section>
 
+<section class="band band--chalk inside" aria-labelledby="inside-sr-title">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Inside School Routes</p>
+      <h2 id="inside-sr-title">Built around the school run.</h2>
+      <p class="lede muted">The same engine, tuned for families. Twice a day, five days a week, there is a journey to change. School Routes makes the active one easier to choose, and easier to keep choosing.</p>
+    </div>
+    <ol role="list" class="screens">
+      {schoolScreens.map((sc, i) => (
+        <li>
+          <Phone screen={sc.name} alt={sc.alt} src={sc.src} />
+          <div class="cap">
+            <span class="n mono" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+            <h3>{sc.k}</h3>
+            <p class="muted">{sc.t}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
+    <p class="note muted">Designs in development, shown with sample families, schools and places.</p>
+  </div>
+</section>
+
+<section class="band band--navy weroam" aria-labelledby="school-routes-title">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">School Routes <span class="tag-m">in development</span></p>
+      <h2 id="school-routes-title">A school travel app with the Bikeability Trust.</h2>
+    </div>
+    <ol role="list" class="stages">
+      {stages.map((s) => (
+        <li>
+          <h3>{s.k}</h3>
+          <p>{s.t}</p>
+        </li>
+      ))}
+    </ol>
+    <div class="about">
+      <p class="muted">
+        Active AI is the technology partner for the Bikeability Trust’s School Routes pilot. The aim is to help more
+        families cycle, walk or wheel to school, and to keep going once they have started. It runs on the Active AI
+        engine.
+      </p>
+      <div>
+        <p class="label">What it covers</p>
+        <ul role="list" class="uses">{schoolUses.map((u) => <li>{u}</li>)}</ul>
+      </div>
+    </div>
+  </div>
+</section>
+
 <style>
 
   /* Screens: a swipeable row on phones, four across on desktop. */
@@ -141,6 +232,8 @@ const uses = [
     .screens li:nth-child(even) { margin-top: 3rem; }
     .screens :global(.screen) { filter: drop-shadow(0 18px 28px rgba(0, 0, 54, 0.35)); }
   }
+
+  .note { margin: 2rem 0 0; font-size: 0.9rem; }
 
   .engine { display: grid; gap: 2rem; }
   .say h2 { max-width: 18ch; }
@@ -164,6 +257,11 @@ const uses = [
   .stats { margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem 1.25rem; }
   @media (min-width: 960px) { .stats { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2rem; } }
   .stats div { border-top: 1px solid var(--rule-dark); padding-top: 1rem; }
+  .stages { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.5rem; }
+  @media (min-width: 760px) { .stages { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem; } }
+  .stages li { border-top: 1px solid var(--rule-dark); padding-top: 1rem; }
+  .stages h3 { font-size: var(--step-3); line-height: 1; }
+  .stages p { margin: 0.5rem 0 0; color: var(--on-navy-muted); }
   .about { display: grid; gap: 2rem; margin-top: clamp(2.5rem, 2rem + 2vw, 4rem); padding-top: 2rem; border-top: 1px solid var(--rule-dark); }
   @media (min-width: 960px) { .about { grid-template-columns: 1fr 1fr; gap: 4rem; } }
   .about p { margin: 0; }
